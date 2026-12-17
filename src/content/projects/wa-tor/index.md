@@ -5,4 +5,5 @@ description: "Simulation prédateur-proie (requins vs poissons) sur une grille t
 url: "https://wa-tor.dvdjnbr.fr/"
 tags: ["Python", "FastAPI", "React", "Docker"]
 accent: "#0ea5e9"
+hidden: true
 ---

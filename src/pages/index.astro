@@ -8,7 +8,7 @@ import { TAG_BADGES, tagBadge } from '../data/tags';
 
 const hasWattWatcherVideo = fs.existsSync('public/video/watt-watcher.mp4');
 
-const entries = await getCollection('projects');
+const entries = await getCollection('projects', ({ data }) => !data.hidden);
 entries.sort((a, b) => b.data.order - a.data.order);
 
 const TAG_PRIORITY = [

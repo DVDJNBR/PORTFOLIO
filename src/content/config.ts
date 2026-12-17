@@ -10,6 +10,7 @@ const projects = defineCollection({
     tags: z.array(z.string()),
     briefNumber: z.number().optional(),
     accent: z.string().optional(),
+    hidden: z.boolean().optional(), // true = kept in repo, not shown on the site
   }),
 });
 

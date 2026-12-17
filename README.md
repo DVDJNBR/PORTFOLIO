@@ -11,8 +11,6 @@ Portfolio data analyst / data ingénieur, construit avec [Astro](https://astro.b
 | Watt-Watcher | Azure Functions, Supabase, FastAPI, React, Terraform | https://watt-watcher.dvdjnbr.fr |
 | NYC Taxi Pipeline | Snowflake, dbt, Streamlit, DuckDB, Docker | https://nyc-taxi.dvdjnbr.fr |
 | Qualité de l'eau potable — France 2024 | Databricks, Delta Lake, Azure, Terraform | https://qlt-eau-fr-24.dvdjnbr.fr |
-| Wa-Tor | Python, FastAPI, React, Docker | https://wa-tor.dvdjnbr.fr |
-| Tic-tac-toe | Python | https://tictactoe.dvdjnbr.fr |
 
 ## Développement
 
@@ -23,7 +21,7 @@ npm run build    # sortie dans dist/
 npm test         # tests Playwright
 ```
 
-Ajouter un projet : un dossier dans `src/content/projects/<id>/` avec un `index.md` (title, description, url, tags, accent, order).
+Ajouter un projet : un dossier dans `src/content/projects/<id>/` avec un `index.md` (title, description, url, tags, accent, order). `hidden: true` le garde dans le repo sans l'afficher (Tic-tac-toe et Wa-Tor pour l'instant).
 
 ## Déploiement
 
