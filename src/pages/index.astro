@@ -259,7 +259,18 @@ try {
                 >
                   <Fragment slot="visual">
                     {entry.id.startsWith('nyc-taxi') ? (
-                      <img src="/img/nyc-taxi-chart.png" alt="Courses de taxi par heure à New York" class="silhouette" />
+                      <video
+                        src="/video/nyc-taxi.mp4"
+                        poster="/img/nyc-taxi-poster.png"
+                        class="silhouette"
+                        autoplay
+                        loop
+                        muted
+                        playsinline
+                        preload="none"
+                      >
+                        <img src="/img/nyc-taxi-poster.png" alt="Courses de taxi par heure à New York" class="silhouette" />
+                      </video>
                     ) : entry.id.startsWith('watt-watcher') ? (
                       hasWattWatcherVideo ? (
                         <video
