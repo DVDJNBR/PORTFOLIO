@@ -2,7 +2,7 @@
 
 Live: **https://portfolio.dvdjnbr.fr**
 
-Portfolio data engineering, construit avec [Astro](https://astro.build). Chaque projet est une carte avec visuel (image ou boucle vidéo) et lien vers la démo en ligne.
+Portfolio data analyst / data ingénieur, construit avec [Astro](https://astro.build). Chaque projet est une carte avec visuel (image ou boucle vidéo) et lien vers la démo en ligne.
 
 ## Projets
 
