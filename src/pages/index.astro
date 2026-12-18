@@ -122,6 +122,21 @@ try {
 } catch {
   // Codewars unreachable at build time — keep the last known values above.
 }
+
+// Build-time Duolingo values, so the badge never shows "–" (dev has no nginx relay);
+// the client fetch below still refreshes them in prod.
+let duolingo = { streak: 1086, totalXp: 83504 };
+try {
+  const res = await fetch('https://www.duolingo.com/2017-06-30/users?username=d4v1dbr34u', {
+    headers: { 'User-Agent': 'Mozilla/5.0' },
+  });
+  const user = res.ok ? (await res.json()).users?.[0] : undefined;
+  if (typeof user?.streak === 'number' && typeof user?.totalXp === 'number') {
+    duolingo = { streak: user.streak, totalXp: user.totalXp };
+  }
+} catch {
+  // Duolingo unreachable at build time — keep the last known values above.
+}
 ---
 
 <Layout preloadImages={preloadImages}>
@@ -185,19 +200,18 @@ try {
             >
               <span class="stat-pill">
                 <img src="/img/duolingo-icon.png" alt="" width="18" height="18" />
-                <span class="stat-rank" data-duolingo-streak>–</span>
+                <span class="stat-rank" data-duolingo-streak>{duolingo.streak}</span>
                 <span class="stat-sep">·</span>
-                <span class="stat-score"><span data-duolingo-xp>–</span> xp</span>
+                <span class="stat-score"><span data-duolingo-xp>{duolingo.totalXp.toLocaleString('en-US')}</span> xp</span>
               </span>
             </a>
           </div>
         </div>
 
         <p class="bio">
-          Double cursus data analyst / data ingénieur : je conçois et je construis, de
-          l'ingestion à la donnée exploitable. Pipelines, architectures cloud, modélisation,
-          jusqu'à la visualisation. Des dashboards interactifs pour comprendre un phénomène ou
-          aider à la décision.
+          Double cursus data analyst / data ingénieur. Je construis les pipelines qui
+          collectent et fiabilisent la donnée, puis les tableaux de bord qui permettent de
+          l'analyser.
         </p>
 
       </section>
